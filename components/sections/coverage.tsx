@@ -20,9 +20,9 @@ export function Coverage() {
       title="The rest of Discord is in there too"
       intro={
         <>
-          213 of Discord&apos;s 250 endpoints have a function of their own, and each of its 79 documented events has a
-          type. <code className="type-code text-[0.875em] text-shell">rest.call</code> reaches any other endpoint.{" "}
-          <a href={guide("coverage")} className="text-link text-shell">What is left out, and why</a>
+          250 of Discord&apos;s 250 endpoints have a function of their own, and each of its 79 documented events has a
+          type. <code className="type-code text-[0.875em] text-shell">rest.call</code> reaches any new endpoint.{" "}
+          <a href={guide("coverage")} className="text-link text-shell">What it covers, in detail</a>
         </>
       }
     >
