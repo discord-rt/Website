@@ -17,8 +17,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
 const install = `git clone --depth 1 --branch ${TAG} ${REPOSITORY}.git
 discord.rt/toolchain/install.sh`;
 
-/** The scripts for Windows came after the tag, so this gets the newest state. */
-const installOnWindows = `git clone --depth 1 ${REPOSITORY}.git
+const installOnWindows = `git clone --depth 1 --branch ${TAG} ${REPOSITORY}.git
 discord.rt\\toolchain\\install.bat`;
 
 const portal = (
