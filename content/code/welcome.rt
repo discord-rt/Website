@@ -1,0 +1,22 @@
+fn welcome(rest: &Rest, channel_id: u64, picture: Vec<u8>) -> Result<(), Error> {
+    let person = Section::with_thumbnail(
+        "## Welcome, Ann",
+        Media::file("ann.png"),
+        ThumbnailSize::Medium,
+    )
+    .text("Good to have you here.");
+    let start = Button::new(ButtonStyle::Success, "start", "Start");
+    let card = Container::new()
+        .color(0xffc857)
+        .block(Block::section(person))
+        .block(Block::line())
+        .block(Block::section(Section::with_button("Ready?", start)));
+    let rules = CollapsibleItem::new("Rules", vec![Block::text("Be kind.")]);
+
+    let message = NewMessage::new()
+        .container(card)
+        .collapsible(vec![rules])
+        .file("ann.png", picture);
+    rest.send_message(channel_id, &message)?;
+    Ok(())
+}

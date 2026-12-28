@@ -1,0 +1,6 @@
+fn with_a_bell(call: &VoiceCall) -> Result<(), Error> {
+    let _ = call.play(Track::file("song.ogg")?.volume(30))?;
+    let _ = call.play_over(Track::file("bell.ogg")?)?;
+    call.set_volume(120);
+    Ok(())
+}

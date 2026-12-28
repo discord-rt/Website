@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* The same names and colors as in the docs. */
+@theme {
+  --color-aubergine: #201516;
+  --color-coral: #ff6b60;
+  --color-maize: #ffc857;
+  --color-shell: #fdf6f4;
+  --color-panel: #2d1f21;
+  --color-soft: #c4b0b1;
+  --color-line: #433032;
+  --color-accent: #ff8a80;
+  --color-code: #160d0e;
+}
+
+@theme inline {
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --focus: var(--color-maize);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-aubergine);
+  }
+  body {
+    color: var(--color-shell);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-maize);
+    color: var(--color-aubergine);
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* On coral and maize, the yellow ring would be lost. */
+@utility on-bright {
+  --focus: var(--color-aubergine);
+  color: var(--color-aubergine);
+}
+
+@utility on-dark {
+  --focus: var(--color-maize);
+  color: var(--color-shell);
+}
+
+/* Archivo gets as wide as the letters of the logo. */
+@utility type-wide {
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+@utility type-title {
+  font-stretch: 118%;
+  font-weight: 780;
+  font-size: clamp(1.875rem, 1.3rem + 2.2vw, 3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+@utility type-code {
+  font-family: var(--font-mono);
+  font-stretch: 75%;
+  font-size: 0.78125rem;
+  line-height: 1.8;
+  font-variant-ligatures: none;
+  font-weight: 360;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+@utility text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* ---- Code. lib/highlight.ts writes the letters. */
+
+@layer components {
+  .code i { font-style: normal; }
+  .code .c { color: #a8908f; }
+  .code .s { color: #ffc857; }
+  .code .n { color: #ffb199; }
+  .code .k { color: #ff8278; }
+  .code .o { color: #cbb5b3; }
+  .code .t { color: #a5d6cf; }
+  .code .f { color: #ffffff; }
+  .code .a { color: #e3c1bb; }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .arrive {
+    animation: arrive 0.22s ease-out;
+  }
+}

@@ -1,0 +1,8 @@
+fn cookie() -> Action {
+    let user = CommandOption::new(OptionKind::User, "user", "For whom").required();
+    Action::new(Command::slash("cookie", "Gives a cookie").option(user), |call| {
+        let user: User = call.get("user")?;
+        call.say(format!("\u{1f36a} A cookie for {}", user.name()).as_str())
+    })
+    .cooldown(Cooldown::user(Duration::from_secs(10)).uses(2))
+}

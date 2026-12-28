@@ -1,0 +1,3 @@
+fn ping() -> Action {
+    Action::new(Command::slash("ping", "Says pong"), |call| call.say("Pong!"))
+}

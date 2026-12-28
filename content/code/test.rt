@@ -1,0 +1,13 @@
+#[test]
+fn says_pong() {
+    let discord = Discord::start();
+    let guild_id = discord.add_guild("Home");
+    let channel_id = discord.add_channel(guild_id, "general");
+    let ann = discord.add_user("ann");
+    discord.join(guild_id, ann);
+    let client = discord.client(intents::GUILDS);
+    std::thread::spawn(move || client.run_framework(framework()));
+
+    let answer = discord.use_command(channel_id, ann, "ping", &[]);
+    assert!(answer.text() == "Pong!" && !answer.is_hidden);
+}

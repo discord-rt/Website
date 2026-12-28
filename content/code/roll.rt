@@ -1,0 +1,9 @@
+fn roll() -> Action {
+    let sides = CommandOption::new(OptionKind::Integer, "sides", "How many sides it has")
+        .between(2, 100);
+    Action::new(Command::slash("roll", "Rolls a die").option(sides), |call| {
+        let sides: u64 = call.get::<Option<u64>>("sides")?.unwrap_or(6);
+        let rolled = random(sides);
+        call.say(format!("\u{1f3b2} {rolled} of {sides}").as_str())
+    })
+}

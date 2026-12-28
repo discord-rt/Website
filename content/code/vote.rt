@@ -1,0 +1,25 @@
+fn vote(call: &Call) -> Result<(), Error> {
+    let button = |id: &str, label: &str| {
+        Component::Button(Button::new(ButtonStyle::Primary, id, label))
+    };
+    let question = NewMessage::text("Cats or dogs? You have 20 seconds.")
+        .row(vec![button("cats", "Cats"), button("dogs", "Dogs")]);
+    call.send(&question)?;
+
+    let message = call.rest().read_answer(call.interaction)?;
+    let (channel_id, message_id) = (message.channel_id, message.id);
+    call.context.collect(
+        Collector::components(message_id, Duration::from_secs(20)).most(50),
+        |context, click| {
+            let text = format!("You voted for {}.", click.name);
+            let answer = Reply::Message(NewMessage::text(text.as_str()).hidden());
+            let _ = context.rest.answer(click, &answer);
+        },
+        move |context, clicks, _| {
+            let text = format!("The vote is over. Clicks: {}", clicks.len());
+            let result = NewMessage::text(text.as_str()).no_rows();
+            let _ = context.rest.edit_message(channel_id, message_id, &result);
+        },
+    );
+    Ok(())
+}
