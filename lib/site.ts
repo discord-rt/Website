@@ -1,5 +1,5 @@
 /** The release that this site describes. The page shows its tag until it knows the newest one, see `use-newest-tag.ts`. */
-export const VERSION = "2.1.2";
+export const VERSION = "2.2.0";
 export const TAG = `v${VERSION}`;
 export const REPOSITORY = "https://github.com/discord-rt/discord.rt";
 export const NEWEST_RELEASE = "https://api.github.com/repos/discord-rt/discord.rt/releases/latest";
