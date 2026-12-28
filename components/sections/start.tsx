@@ -17,6 +17,10 @@ function Step({ number, title, children }: { number: number; title: string; chil
 const install = `git clone --depth 1 --branch ${TAG} ${REPOSITORY}.git
 discord.rt/toolchain/install.sh`;
 
+/** The scripts for Windows came after the tag, so this gets the newest state. */
+const installOnWindows = `git clone --depth 1 ${REPOSITORY}.git
+discord.rt\\toolchain\\install.bat`;
+
 const portal = (
   <a href="https://discord.com/developers/applications" className="text-link text-shell">Discord&apos;s developer portal</a>
 );
@@ -26,10 +30,10 @@ export function Start() {
     <Section
       id="start"
       title="Get a bot running"
-      intro="You need Git, a Discord account, and Docker running on a Mac or on x86-64 Linux."
+      intro="You need Git, a Discord account, and Docker running on a Mac, x86-64 Linux, or Windows 10 or 11."
     >
-      <Tabs names={["In the terminal", "With Claude Code"]}>
-        <TabPanel name="In the terminal">
+      <Tabs names={["Mac or Linux", "Windows", "Claude Code"]}>
+        <TabPanel name="Mac or Linux">
           <ol>
             <Step number={1} title="Install the compiler">
               <CommandBlock>{install}</CommandBlock>
@@ -51,11 +55,34 @@ export function Start() {
             <a href={guide("first-bot")} className="text-link">The whole tutorial</a> has each click in the portal, and what to do when something goes wrong.
           </p>
         </TabPanel>
-        <TabPanel name="With Claude Code">
+        <TabPanel name="Windows">
+          <ol>
+            <Step number={1} title="Install the compiler">
+              <CommandBlock>{installOnWindows}</CommandBlock>
+              <p>Once for each computer, in PowerShell or the command prompt. Start Docker Desktop first.</p>
+            </Step>
+            <Step number={2} title="Make a project">
+              <CommandBlock>{"discord.rt\\toolchain\\new_bot.bat my_bot\ncd my_bot"}</CommandBlock>
+              <p>It has two commands and a test in it already.</p>
+            </Step>
+            <Step number={3} title="Run the test, then the bot">
+              <CommandBlock>{".\\bot.bat test\n.\\bot.bat run"}</CommandBlock>
+              <p>
+                The test needs no token. For the bot, make one in {portal} and put its token in <code className="type-code text-shell">.env</code>.
+                The first build takes some minutes.
+              </p>
+            </Step>
+          </ol>
+          <p className="border-t border-line pt-8">
+            Windows support is new, and has only been tested with Wine so far.{" "}
+            <a href={`${REPOSITORY}/issues`} className="text-link">Tell us if something doesn&apos;t work</a>, or read <a href={guide("first-bot")} className="text-link">the whole tutorial</a>.
+          </p>
+        </TabPanel>
+        <TabPanel name="Claude Code">
           <ol>
             <Step number={1} title="Install the compiler">
               <CommandBlock>{install}</CommandBlock>
-              <p>Once for each computer, in your terminal.</p>
+              <p>Once for each computer, in your terminal. On Windows, use the first step under Windows.</p>
             </Step>
             <Step number={2} title="Add the skill">
               <CommandBlock>{"/plugin marketplace add discord-rt/discord.rt\n/plugin install discord-bot@discord-rt\n/reload-plugins"}</CommandBlock>

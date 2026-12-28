@@ -13,7 +13,7 @@ const facts = [
   },
   {
     title: "Bots run on x86-64 Linux",
-    text: "On a Mac, Docker does that for you. Nobody has tried it on Windows.",
+    text: "On a Mac or on Windows, Docker does that for you. Windows support is new, and has only been tested with Wine so far.",
     link: { href: guide("hosting"), name: "Where to host a bot" },
   },
 ];
