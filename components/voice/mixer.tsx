@@ -21,7 +21,7 @@ export function Mixer({ lines }: { lines: string[] }) {
   return (
     <div>
       <RattleMeter analyser={analyser} />
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+      <div className="mt-8 grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         <div>
           <div className="flex flex-wrap gap-3">
             <button

@@ -36,7 +36,7 @@ export function BlockExplorer({ lines }: { lines: string[] }) {
   const ring = "rounded-sm outline-maize outline-offset-6 data-on:outline-2";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
       <div className="lg:pt-6">
         <div className="flex gap-3.5">
           <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-coral text-aubergine">
@@ -46,13 +46,13 @@ export function BlockExplorer({ lines }: { lines: string[] }) {
             <p className="font-bold">my_bot</p>
             <div className="mt-2 flex overflow-hidden rounded-lg bg-panel">
               <div {...still("color")} className="w-4 shrink-0 bg-maize -outline-offset-3 data-on:shadow-[inset_0_0_0_3px_var(--color-shell)]" />
-              <div className="min-w-0 flex-1 p-5 sm:p-6">
-                <div className="flex justify-between gap-5">
+              <div className="min-w-0 flex-1 p-4 sm:p-6">
+                <div className="flex justify-between gap-4 sm:gap-5">
                   <div>
-                    <div {...still("title")} className={cn(ring, "text-2xl font-bold leading-tight")}>Welcome, Ann</div>
+                    <div {...still("title")} className={cn(ring, "text-2xl font-bold leading-tight max-[359px]:text-xl")}>Welcome, Ann</div>
                     <div {...still("text")} className={cn(ring, "mt-4")}>Good to have you here.</div>
                   </div>
-                  <div {...still("picture")} className={cn(ring, "size-20 shrink-0")}>
+                  <div {...still("picture")} className={cn(ring, "size-20 shrink-0 max-[359px]:size-11")}>
                     <Picture />
                   </div>
                 </div>
