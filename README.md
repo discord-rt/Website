@@ -1,51 +1,26 @@
-# discord.rt website
+<p align="center">
+  <img alt="discord.rt" src="https://raw.githubusercontent.com/discord-rt/.github/main/profile/wordmark-dark.png" width="100%">
+</p>
 
-The main site of [discord.rt](https://github.com/discord-rt/discord.rt), a Discord bot library for Rattle. The guides are in [Docs](https://github.com/discord-rt/Docs).
+<p align="center">
+  <a href="https://discord.gg/mjQnPc2yMW"><img alt="Join the Discord server" src="https://img.shields.io/badge/Discord-join%20the%20server-555?logo=discord&logoColor=white"></a>
+  <a href="https://nextjs.org"><img alt="framework: Next.js" src="https://img.shields.io/badge/framework-Next.js-FF6B5E?logo=nextdotjs&logoColor=white"></a>
+  <a href="https://www.typescriptlang.org"><img alt="language: TypeScript" src="https://img.shields.io/badge/language-TypeScript-FF6B5E?logo=typescript&logoColor=white"></a>
+  <a href="https://tailwindcss.com"><img alt="styling: Tailwind CSS" src="https://img.shields.io/badge/styling-Tailwind%20CSS-FF6B5E?logo=tailwindcss&logoColor=white"></a>
+</p>
 
-It is made with Next.js, React, TypeScript and Tailwind CSS, like the docs, and has the same colors and fonts. The build writes plain files, so any web server can have them.
+## Next.js + React + TypeScript + Tailwind CSS
 
-## Work on it
+This is the code of [discordrt.com](https://discordrt.com), the main website of [discord.rt](https://github.com/discord-rt/discord.rt). The build writes plain files, so any web server can have them.
 
-```sh
-pnpm install
-pnpm dev          # http://localhost:3000
-pnpm typecheck
-pnpm build        # writes the site to out/
-pnpm preview      # http://localhost:4174, after a build
-```
+It also uses:
 
-| Folder | What is in it |
-|---|---|
-| `app` | The page, its colors (`globals.css`) and the page for wrong addresses |
-| `app/sitemap.ts`, `app/robots.ts` | What search engines read. A new page needs a line in `sitemap.ts` |
-| `components/sections` | One file for each part of the page |
-| `components/playground` | The channel at the top. `bot.ts` is what the bot does |
-| `components/blocks` | The message whose parts show their code |
-| `components/voice` | The song, the bell and the rattle that moves with them |
-| `components/ui` | What all parts share: `Code`, `CommandBlock`, `Section`, `Tabs`, `ButtonLink` |
-| `content/code` | The Rattle code that the page shows |
+- [Radix UI](https://www.radix-ui.com) for the tabs
+- [Shiki](https://shiki.style) for the colors in the Rattle code
+- [Lucide](https://lucide.dev) for the icons
 
-## Changing the code on the page
+## Recommended IDE setup
 
-Some components mark lines of `content/code` by their number: `bot.ts`, `block-explorer.tsx`, `mixer.tsx` and `testing.tsx`. After a change in a `.rt` file, look at the numbers there. `bot.ts` also repeats what the bot says.
+[VS Code](https://code.visualstudio.com) + [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss).
 
-Nothing here compiles those files, so try a change in a bot first.
-
-## A new version of the library
-
-The page asks GitHub for the newest release when somebody opens it, so the install commands and the footer follow by themselves. A tag without a release on GitHub doesn't count.
-
-`VERSION` in `lib/site.ts` is what the page shows until GitHub answers, or if it doesn't. Change it now and then, and compare the numbers in `components/sections/coverage.tsx` with the library's `docs/PARITY.md`.
-
-## Put it online
-
-Serve the folder `out`.
-
-| Variable for the build | Without it |
-|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://discordrt.com` |
-| `NEXT_PUBLIC_DOCS_URL` | `https://docs.discordrt.com` |
-
-## Others' work
-
-`lib/rattle.tmLanguage.json` colors the Rattle code. It comes from [rattle-vscode](https://github.com/saadfikri/rattle-vscode), under the Apache License 2.0.
+<p align="center"><sub>An unofficial project. It has nothing to do with Discord Inc. or Anthropic.</sub></p>
