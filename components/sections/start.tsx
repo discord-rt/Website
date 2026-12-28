@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { CommandBlock } from "@/components/ui/command-block";
+import { InstallCommand } from "@/components/ui/install-command";
 import { Section } from "@/components/ui/section";
 import { TabPanel, Tabs } from "@/components/ui/tabs";
-import { REPOSITORY, TAG, guide } from "@/lib/site";
+import { REPOSITORY, guide } from "@/lib/site";
 
 function Step({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
@@ -13,12 +14,6 @@ function Step({ number, title, children }: { number: number; title: string; chil
     </li>
   );
 }
-
-const install = `git clone --depth 1 --branch ${TAG} ${REPOSITORY}.git
-discord.rt/toolchain/install.sh`;
-
-const installOnWindows = `git clone --depth 1 --branch ${TAG} ${REPOSITORY}.git
-discord.rt\\toolchain\\install.bat`;
 
 const portal = (
   <a href="https://discord.com/developers/applications" className="text-link text-shell">Discord&apos;s developer portal</a>
@@ -35,7 +30,7 @@ export function Start() {
         <TabPanel name="Mac or Linux">
           <ol>
             <Step number={1} title="Install the compiler">
-              <CommandBlock>{install}</CommandBlock>
+              <InstallCommand script="discord.rt/toolchain/install.sh" />
               <p>Once for each computer. The compiler lives in Docker.</p>
             </Step>
             <Step number={2} title="Make a project">
@@ -57,7 +52,7 @@ export function Start() {
         <TabPanel name="Windows">
           <ol>
             <Step number={1} title="Install the compiler">
-              <CommandBlock>{installOnWindows}</CommandBlock>
+              <InstallCommand script={"discord.rt\\toolchain\\install.bat"} />
               <p>Once for each computer, in PowerShell or the command prompt. Start Docker Desktop first.</p>
             </Step>
             <Step number={2} title="Make a project">
@@ -80,7 +75,7 @@ export function Start() {
         <TabPanel name="Claude Code">
           <ol>
             <Step number={1} title="Install the compiler">
-              <CommandBlock>{install}</CommandBlock>
+              <InstallCommand script="discord.rt/toolchain/install.sh" />
               <p>Once for each computer, in your terminal. On Windows, use the first step under Windows.</p>
             </Step>
             <Step number={2} title="Add the skill">

@@ -33,7 +33,9 @@ Nothing here compiles those files, so try a change in a bot first.
 
 ## A new version of the library
 
-Change `VERSION` in `lib/site.ts`, and compare the numbers in `components/sections/coverage.tsx` with the library's `docs/PARITY.md`.
+The page asks GitHub for the newest release when somebody opens it, so the install commands and the footer follow by themselves. A tag without a release on GitHub doesn't count.
+
+`VERSION` in `lib/site.ts` is what the page shows until GitHub answers, or if it doesn't. Change it now and then, and compare the numbers in `components/sections/coverage.tsx` with the library's `docs/PARITY.md`.
 
 ## Put it online
 
