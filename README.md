@@ -17,6 +17,7 @@ pnpm preview      # http://localhost:4174, after a build
 | Folder | What is in it |
 |---|---|
 | `app` | The page, its colors (`globals.css`) and the page for wrong addresses |
+| `app/sitemap.ts`, `app/robots.ts` | What search engines read. A new page needs a line in `sitemap.ts` |
 | `components/sections` | One file for each part of the page |
 | `components/playground` | The channel at the top. `bot.ts` is what the bot does |
 | `components/blocks` | The message whose parts show their code |
