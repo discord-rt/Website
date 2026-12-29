@@ -17,7 +17,7 @@ const topics = [
 export function Coverage() {
   return (
     <Section
-      title="The rest of Discord is in there too"
+      title="The rest of Discord’s bot API is in there too"
       intro={
         <>
           250 of Discord&apos;s 250 endpoints have a function of their own, and each of its 79 documented events has a

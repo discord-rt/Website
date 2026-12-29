@@ -6,7 +6,7 @@ import { guide } from "@/lib/site";
 export async function Blocks() {
   return (
     <Section
-      title="Messages made of blocks"
+      title="Messages with buttons, pictures and more"
       intro={
         <>
           Texts, pictures, buttons and parts that fold, put together in Rattle. The library checks how many

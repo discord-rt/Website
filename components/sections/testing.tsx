@@ -13,11 +13,11 @@ const actions = [
 
 export async function Testing() {
   return (
-    <section aria-label="Tests without Discord" className="py-16 lg:py-22">
+    <section aria-label="Test your bot without Discord" className="py-16 lg:py-22">
       <div className="wrap grid items-center gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <Code lines={await snippet("test")} title="src/tests.rt" active={[11, 12]} className="max-lg:order-2" />
         <div>
-          <h2 className="type-title">Test it without Discord</h2>
+          <h2 className="type-title">Test your bot without Discord</h2>
           <p className="mt-5 text-lg leading-relaxed text-soft">
             The library brings a pretend Discord. A test puts servers and users on it, runs your bot there and checks what
             it says. No token, no internet. <a href={guide("testing")} className="text-link text-shell">Testing a bot</a>

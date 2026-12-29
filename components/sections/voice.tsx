@@ -6,11 +6,11 @@ import { guide } from "@/lib/site";
 export async function VoiceSection() {
   return (
     <Section
-      title="A bell over the music"
+      title="Play sound in voice channels"
       intro={
         <>
-          In a voice channel, a bot plays MP3 and Opus files, queues them, and mixes up to 16 sounds over another. Here
-          your browser plays the part of the bot.{" "}
+          A Discord bot can play MP3 and Opus files, queue them, and mix up to 16 sounds over another. Here your browser
+          plays the part of the bot, with a bell over the music.{" "}
           <a href={guide("voice")} className="text-link text-shell">Playing sound</a>
         </>
       }
